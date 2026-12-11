@@ -57,7 +57,7 @@ v0.2.0 소스에서 실행하면 `dist/toss-inspired-ux-v0.2.0.zip`이 만들어
 
 ### ChatGPT
 
-**개인 Skill 업로드**는 지원되는 Business·Enterprise·Healthcare·Edu 워크스페이스에서 사용할 수 있어요. **Plugins → Skills → Add → Upload from your computer**에서 Skill을 업로드하세요. 해당 화면에서 ZIP 파일을 선택할 수 있으면 위에서 받은 Skill ZIP을 사용하세요. 메뉴 표시와 업로드 권한은 워크스페이스 설정에 따라 달라요. [ChatGPT Skill 공식 안내](https://help.openai.com/en/articles/20001066-skills-in-chatgpt)
+**개인 Skill 업로드** 메뉴가 보이면 **Plugins → Skills → Add → Upload from your computer**에서 위의 Skill ZIP을 선택하세요. 업로드 후 Skill 상세 화면의 **Try in chat**으로 새 대화에서 사용할 수 있어요. 메뉴는 계정과 워크스페이스 설정에 따라 달라요. 이번 검증에서는 ChatGPT Pro 웹 환경에서 이 경로를 사용했어요. [ChatGPT Skill 공식 안내](https://help.openai.com/en/articles/20001066-skills-in-chatgpt)
 
 **워크스페이스 배포**는 관리자가 **Admin → Plugins → Add → Import marketplace**에서 이 저장소의 루트 URL을 입력하고 `Path`를 비워 진행할 수 있어요. 가져온 플러그인은 설치 권한을 부여받은 멤버가 사용할 수 있어요. 외부 독자에게 공개하는 ChatGPT·Codex 공용 디렉터리에는 별도의 제출과 심사가 필요해요. [워크스페이스 가져오기](https://learn.chatgpt.com/docs/enterprise/plugin-management#configure-a-marketplace-sync) · [공용 디렉터리 제출](https://developers.openai.com/plugins/deploy/submission)
 
@@ -149,7 +149,7 @@ skills/toss-inspired-ux/
 - Skill ZIP을 두 번 만들어 결과가 일치하는지, 들어 있는 13개 파일이 원본과 일치하는지 확인했어요.
 - `flow-shell.html`의 테스트 5개가 통과했어요. 입력 복원, 요청 중 뒤로 가기, 중복 전송 방지, 실패 후 재시도, 이전 버전 초안 복구를 확인해요. 저장소 루트에서 `node --test tests/flow-shell.test.cjs`를 실행하세요.
 - 헤드리스 Chrome 158에서 브라우저 뒤로·앞으로 가기, 새로고침, 중복 전송 방지, 실패 후 재시도와 동작 줄이기 설정을 확인했어요.
-- Claude와 ChatGPT 웹 업로드 경로는 공식 문서에 따라 안내했어요. 이 저장소의 ZIP을 두 웹 화면에서 직접 업로드하는 검증은 아직 남아 있어요.
+- Claude와 ChatGPT 웹에 같은 ZIP을 올려 새 대화에서 Skill을 호출했어요. 두 서비스 모두 `references/review-checklist.md`의 세 항목과 검사 절차를 원문대로 인용했어요.
 
 ### v0.1.0
 
@@ -216,7 +216,7 @@ The command writes `dist/toss-inspired-ux-v0.2.0.zip` when run from the v0.2.0 s
 
 ### ChatGPT
 
-**Upload a personal skill** in an eligible Business, Enterprise, Healthcare, or Edu workspace via **Plugins → Skills → Add → Upload from your computer**. Select the skill ZIP above if your upload dialog accepts ZIP files. Availability and upload permissions depend on workspace settings. [ChatGPT Skills guide](https://help.openai.com/en/articles/20001066-skills-in-chatgpt)
+**Upload a personal skill** via **Plugins → Skills → Add → Upload from your computer** if the menu is available. Select the skill ZIP above, then open the uploaded skill and choose **Try in chat**. Availability depends on your account and workspace settings. We verified this path on ChatGPT Pro on the web. [ChatGPT Skills guide](https://help.openai.com/en/articles/20001066-skills-in-chatgpt)
 
 **Import for a workspace** as an admin via **Admin → Plugins → Add → Import marketplace**. Enter this repository's root URL and leave `Path` blank. Workspace members need permission to install the imported plugin. Listing in the public ChatGPT and Codex directory requires a separate submission and review. [Workspace import](https://learn.chatgpt.com/docs/enterprise/plugin-management#configure-a-marketplace-sync) · [Public directory submission](https://developers.openai.com/plugins/deploy/submission)
 
@@ -262,4 +262,4 @@ The skill is written in English. Korean copywriting rules live in a Korean refer
 
 For v0.2.0, we installed and enabled the plugin in Claude Code 2.1.345 and verified that two ZIP builds produced the same archive containing all 13 files. All five `flow-shell.html` regression tests passed. Run them from the repository root with `node --test tests/flow-shell.test.cjs`. We also exercised browser Back and Forward, reload, duplicate submission prevention, error recovery, and reduced motion in headless Chrome 158.
 
-The Claude and ChatGPT upload steps follow their official documentation. We have yet to verify the archive in their web upload dialogs. The earlier installation, examples, and quality checks are documented under [v0.1.0](#v010).
+We uploaded the same ZIP to Claude and ChatGPT on the web and used the installed skill in a new conversation on each service. Both quoted three matching checks from `references/review-checklist.md`. The earlier installation, examples, and quality checks are documented under [v0.1.0](#v010).
