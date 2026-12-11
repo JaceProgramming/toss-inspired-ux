@@ -1,5 +1,6 @@
 {
   "name": "toss-inspired-ux",
+  "version": "0.2.0",
   "displayName": "Toss-inspired UX",
   "description": "Product UX guidance inspired by the design principles Toss has shared publicly: one thing per screen, continuous flow, purposeful motion, plain copy, no dark patterns. Unofficial.",
   "author": {

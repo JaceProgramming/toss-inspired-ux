@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "toss-inspired-ux",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Product UX guidance inspired by the design principles Toss has shared publicly: one thing per screen, continuous flow, purposeful motion, plain copy, no dark patterns. Unofficial.",
   "author": {
     "name": "JaceProgramming",

@@ -23,8 +23,8 @@ A dark pattern gets a tap the user didn't mean to give. It lifts this week's num
 | **Confirmshaming** | "No thanks, I don't like saving money" | "Not now" |
 | **Fake urgency** | A countdown that restarts, "offer ends soon" with no end | Real deadlines only, with the actual date and time |
 | **Fake scarcity or social proof** | "Only 2 left", "37 people are looking at this" with no data behind it | Show real numbers or none |
-| **Pre-checked consent** | Optional marketing or data-sharing boxes ticked by default | Unticked. "Agree to all" visibly includes them and they are one tap to undo. |
-| **Bundled consent** | One checkbox covering both the necessary and the optional | Separate items, each marked required or optional |
+| **Pre-checked consent** | Optional marketing or data-sharing boxes ticked by default | Every checkbox starts unchecked. Optional choices need an explicit opt-in. |
+| **Bundled consent** | One checkbox covering both the necessary and the optional | Label required and optional items separately. Limit any bulk agreement to required items. |
 | **Hidden costs** | Fees, taxes or a minimum term that appear on the last step | Show the full price as early as it is known, and on the confirm screen at the latest |
 | **Sneaking** | An extra item, insurance or tip added to the basket by default | Nothing is added that the user didn't choose |
 | **Hard to cancel** | Subscribing takes one tap, cancelling takes a phone call | Cancelling is as easy to find and as short as subscribing |
@@ -51,8 +51,8 @@ A dark pattern gets a tap the user didn't mean to give. It lifts this week's num
 - **Ask in context.** At the moment the feature is used, after one line on what it's for.
 - **Ask for the minimum.** Removing a permission you don't strictly need is a valid design improvement.
 - **Declining works.** The feature degrades gracefully, with a quiet note on how to enable it later. No repeated prompts.
-- **Required and optional are separate and labelled.**
-- **Legal text is reachable, not forced.** One tap opens each document. Nobody is made to scroll it to enable the button unless the law requires it.
+- **Required and optional are separate and labelled.** The user can continue with required items alone.
+- **The complete text is easy to reach.** One action opens each document. Make important clauses easy to find and return to. Limit mandatory scroll gates to cases where they are required.
 - **Consent is as easy to withdraw as it was to give**, from one obvious place in settings.
 
 ## Friction that helps
