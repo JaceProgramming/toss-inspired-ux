@@ -69,6 +69,7 @@ If you are at Toss and would like something here corrected or removed, please op
   https://toss.tech/article/42221
 - Toss Tech, "사용자를 위해 일부러 어렵게 만드는 경험, 어디까지 괜찮을까?"
   https://toss.tech/article/lockbank
+- The 4 December 2026 loan disclosure case informs the guidance on full-text access and reading position. Toss reported a 4.6 percentage-point increase in completion for this redesign. [Toss Tech, "그냥 넘기던 약관, 제대로 이해하게 만들 수 있을까?"](https://toss.tech/article/terms)
 
 ## Accessibility and inclusive design
 
@@ -89,8 +90,13 @@ If you are at Toss and would like something here corrected or removed, please op
   https://toss.tech/article/tds-component-making
 - Toss Tech, "달리는 기차 바퀴 칠하기: 7년만의 컬러 시스템 업데이트"
   https://toss.tech/article/tds-color-system-update
+- The 25 November 2026 loan review workspace case informs the guidance on shared page-level patterns and cross-checking outside a linear task. [Toss Tech, "디자인 시스템이 있는데도 화면은 왜 제각각일까?"](https://toss.tech/article/loan_review)
 - TDS Mobile documentation (component structure only)
   https://tossmini-docs.toss.im/tds-mobile/
+
+## Design evaluation
+
+- The 10 December 2026 Product Designer Challenge used working prototypes and asked participants to explain their design decisions. [Toss Tech, "AI 시대, 디자이너의 역량을 평가하는 과제 만들기"](https://toss.tech/article/challenge2026)
 
 ## Third-party commentary read for context
 

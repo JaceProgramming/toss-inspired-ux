@@ -1,7 +1,7 @@
 # toss-inspired-ux
 
-토스가 공개한 디자인 원칙에서 영감을 받아 만든, AI 코딩 에이전트용 UI/UX 가이드예요.
-Claude Code나 Codex에 설치해 두면, 화면을 만들거나 리뷰할 때 에이전트가 이 원칙을 따라요.
+토스가 공개한 디자인 원칙에서 영감을 받아 만든 AI 에이전트용 UI/UX 가이드예요.
+Claude, ChatGPT, Codex 등에서 화면 흐름을 설계하거나 기존 화면을 리뷰하고 UX 문구를 다듬을 때 쓸 수 있어요.
 
 > **비공식 프로젝트예요.** 토스(비바리퍼블리카)와 관련이 없고, 토스의 로고·폰트·아이콘·컴포넌트를 포함하지 않아요. 토스가 공개한 글과 가이드를 읽고 원칙을 직접 다시 정리했어요. 출처는 [SOURCES.md](SOURCES.md)에 있어요.
 
@@ -33,15 +33,40 @@ Claude Code나 Codex에 설치해 두면, 화면을 만들거나 리뷰할 때 �
 
 ## 설치
 
+### Skill ZIP 받기
+
+[GitHub Releases](https://github.com/JaceProgramming/toss-inspired-ux/releases)에 `toss-inspired-ux-v0.2.0.zip`이 있으면 다운로드하세요. 이 파일에는 `toss-inspired-ux/` 폴더 아래에 `SKILL.md`, 참고 문서, 예제, MIT 라이선스가 함께 들어 있어요.
+
+릴리스 파일이 아직 없다면 Python 3으로 현재 버전의 ZIP을 만들 수 있어요. 저장소를 내려받고 루트에서 실행하세요.
+
+```bash
+git clone https://github.com/JaceProgramming/toss-inspired-ux.git
+cd toss-inspired-ux
+python3 scripts/package_skill.py
+```
+
+v0.2.0 소스에서 실행하면 `dist/toss-inspired-ux-v0.2.0.zip`이 만들어져요.
+
+### Claude 웹과 데스크톱
+
+1. Claude 설정에서 **Code execution and file creation** 또는 **Create and edit files**를 켜세요. Team·Enterprise 계정은 조직의 정책이 적용돼요.
+2. **Plugins → Add → Upload plugin**에서 Skill ZIP을 올리세요. 사이드바에 **Customize**가 보이면 **Customize → Skills → + → Create skill → Upload a skill**을 사용하세요.
+3. Skill을 활성화하고 새 대화에서 아래 [사용 예시](#사용법) 중 하나를 요청하세요.
+
+[Claude의 Skill 공식 안내](https://support.claude.com/en/articles/12512180-use-skills-in-claude)
+
+### ChatGPT
+
+**개인 Skill 업로드**는 지원되는 Business·Enterprise·Healthcare·Edu 워크스페이스에서 사용할 수 있어요. **Plugins → Skills → Add → Upload from your computer**에서 Skill을 업로드하세요. 해당 화면에서 ZIP 파일을 선택할 수 있으면 위에서 받은 Skill ZIP을 사용하세요. 메뉴 표시와 업로드 권한은 워크스페이스 설정에 따라 달라요. [ChatGPT Skill 공식 안내](https://help.openai.com/en/articles/20001066-skills-in-chatgpt)
+
+**워크스페이스 배포**는 관리자가 **Admin → Plugins → Add → Import marketplace**에서 이 저장소의 루트 URL을 입력하고 `Path`를 비워 진행할 수 있어요. 가져온 플러그인은 설치 권한을 부여받은 멤버가 사용할 수 있어요. 외부 독자에게 공개하는 ChatGPT·Codex 공용 디렉터리에는 별도의 제출과 심사가 필요해요. [워크스페이스 가져오기](https://learn.chatgpt.com/docs/enterprise/plugin-management#configure-a-marketplace-sync) · [공용 디렉터리 제출](https://developers.openai.com/plugins/deploy/submission)
+
 ### Claude Code
 
-터미널에서:
+터미널에서 두 명령을 순서대로 실행하세요.
 
 ```bash
 claude plugin marketplace add JaceProgramming/toss-inspired-ux
-```
-
-```bash
 claude plugin install toss-inspired-ux@toss-inspired-ux
 ```
 
@@ -51,26 +76,32 @@ Claude Code 세션 안에서는 `/plugin marketplace add JaceProgramming/toss-in
 
 ```bash
 codex plugin marketplace add JaceProgramming/toss-inspired-ux
-```
-
-```bash
 codex plugin add toss-inspired-ux@toss-inspired-ux
 ```
 
-### 직접 복사
+Codex IDE 확장에서는 아래 직접 복사 경로를 사용하세요. [Codex 플러그인 지원 범위](https://learn.chatgpt.com/docs/plugins#use-plugins-from-a-supported-surface)
 
-플러그인 없이 Skill 폴더만 써도 돼요. 이 저장소의 `skills/toss-inspired-ux` 폴더를 아래 위치에 복사해요.
+### 직접 복사와 다른 코딩 에이전트
+
+이 저장소의 `skills/toss-inspired-ux` 폴더 전체를 아래 위치에 복사하세요. 예를 들어 Codex 프로젝트에서 `SKILL.md`는 `.agents/skills/toss-inspired-ux/SKILL.md`에 있어야 해요.
 
 | 에이전트 | 내 모든 프로젝트 | 한 프로젝트만 |
 |---|---|---|
 | Claude Code | `~/.claude/skills/` | `<프로젝트>/.claude/skills/` |
 | Codex | `~/.agents/skills/` | `<프로젝트>/.agents/skills/` |
+| VS Code GitHub Copilot | `~/.copilot/skills/` | `<프로젝트>/.github/skills/` |
 
-Agent Skills 형식(`SKILL.md`)을 읽는 다른 에이전트에서도 같은 폴더를 그대로 쓸 수 있어요.
+Cursor/Grok Build나 Gemini CLI처럼 Agent Skills를 지원하는 에이전트에서도 같은 폴더를 쓸 수 있어요. 각 앱의 Skill 위치를 확인하세요. [Agent Skills 사양](https://agentskills.io/specification) · [Cursor/Grok Build](https://docs.grok.com/build/agents-window/skills) · [Gemini CLI](https://geminicli.com/docs/cli/skills/#discovery-tiers) · [VS Code](https://code.visualstudio.com/docs/agents/reference/agent-skills-reference#_skill-locations)
+
+`gh skill`을 지원하는 GitHub CLI에서는 프로젝트 폴더에서 아래처럼 설치할 수도 있어요. 대상에 따라 `codex`를 `claude-code`, `cursor`, `gemini-cli` 등으로 바꾸세요. 모든 프로젝트에서 쓰려면 `--scope user`를 추가하세요. [GitHub CLI 안내](https://cli.github.com/manual/gh_skill_install)
+
+```bash
+gh skill install JaceProgramming/toss-inspired-ux toss-inspired-ux --agent codex
+```
 
 ## 사용법
 
-UI 작업을 요청하면 에이전트가 알아서 불러와요. "토스"라는 말을 하지 않아도 돼요.
+UI 작업을 요청하면 에이전트가 요청에 맞는 Skill을 선택할 수 있어요. 요청에 "토스"가 들어갈 필요는 없어요.
 
 ```
 회원가입 플로우 만들어 줘. 이름, 휴대폰 번호, 약관 동의를 받아야 해.
@@ -84,7 +115,7 @@ UI 작업을 요청하면 에이전트가 알아서 불러와요. "토스"라는
 결제 실패했을 때 보여 줄 에러 메시지 써 줘. 카드 한도 초과, 네트워크 오류, 점검 중.
 ```
 
-직접 부르고 싶으면 Claude Code에서는 `/toss-inspired-ux:toss-inspired-ux`, Codex에서는 `$toss-inspired-ux`를 입력해요.
+직접 부르려면 Claude Code 플러그인에서는 `/toss-inspired-ux:toss-inspired-ux`, Codex에서는 `$toss-inspired-ux`를 입력하세요. Claude Code에서 폴더로 설치했다면 `/toss-inspired-ux`를 써요.
 
 이미 디자인 시스템이 있는 프로젝트라면 그 컴포넌트와 색상은 그대로 두고, 화면 구조·흐름·문구·동작에만 이 원칙을 적용해요.
 
@@ -111,6 +142,16 @@ skills/toss-inspired-ux/
 에이전트용 문서는 영어로, 한국어 문구 규칙은 한국어로 썼어요.
 
 ## 검증한 것
+
+### v0.2.0
+
+- Claude Code 2.1.345에서 마켓플레이스를 추가하고 플러그인을 설치한 뒤, v0.2.0이 활성화된 상태로 표시되는지 확인했어요.
+- Skill ZIP을 두 번 만들어 결과가 일치하는지, 들어 있는 13개 파일이 원본과 일치하는지 확인했어요.
+- `flow-shell.html`의 테스트 5개가 통과했어요. 입력 복원, 요청 중 뒤로 가기, 중복 전송 방지, 실패 후 재시도, 이전 버전 초안 복구를 확인해요. 저장소 루트에서 `node --test tests/flow-shell.test.cjs`를 실행하세요.
+- 헤드리스 Chrome 158에서 브라우저 뒤로·앞으로 가기, 새로고침, 중복 전송 방지, 실패 후 재시도와 동작 줄이기 설정을 확인했어요.
+- Claude와 ChatGPT 웹 업로드 경로는 공식 문서에 따라 안내했어요. 이 저장소의 ZIP을 두 웹 화면에서 직접 업로드하는 검증은 아직 남아 있어요.
+
+### v0.1.0
 
 - **설치.** Claude Code 2.1.293과 Codex CLI 0.160.1에서 마켓플레이스 추가, 플러그인 설치, Skill 인식을 확인했어요.
 - **코드 예제.** 참고 문서의 웹 예제와 `flow-shell.html`을 헤드리스 Chrome 155에서 실행해 확인했어요(화면 전환, 뒤로 가기, 바텀시트, 토스트, 동작 줄이기, 다크 모드). React Native, SwiftUI, Compose, Flutter 예제는 실행해 보지 못했어요.
@@ -147,26 +188,78 @@ skills/toss-inspired-ux/
 
 ## English
 
-An agent skill that brings the design thinking Toss (the Korean fintech) has shared publicly into Claude Code, Codex and other agents that read `SKILL.md`: one thing per screen, value before cost, questions answerable in three seconds, continuous screen-to-screen flow, purposeful motion, plain friendly copy, humane error messages, and no dark patterns.
+An agent skill for Claude, ChatGPT, Codex, and other assistants. It draws on the design principles Toss has shared publicly to help you plan product flows, review existing interfaces, and write UX copy. The guidance covers one task per screen, value before cost, continuous screen transitions, purposeful motion, plain language, helpful errors, and dark pattern alternatives.
 
 **Unofficial.** Not affiliated with Toss or Viva Republica. It contains no Toss assets and restates published ideas in its own words. See [SOURCES.md](SOURCES.md). Numeric defaults (motion timing, spacing, colours) are common platform conventions, not Toss specifications.
 
-```bash
-claude plugin marketplace add JaceProgramming/toss-inspired-ux
-```
+### Get the skill ZIP
+
+Download `toss-inspired-ux-v0.2.0.zip` from [GitHub Releases](https://github.com/JaceProgramming/toss-inspired-ux/releases) when the asset is available. The archive contains the `toss-inspired-ux/` folder with `SKILL.md`, references, examples, and the MIT license.
+
+If the release asset is unavailable, build the archive from the repository root with Python 3.
 
 ```bash
+git clone https://github.com/JaceProgramming/toss-inspired-ux.git
+cd toss-inspired-ux
+python3 scripts/package_skill.py
+```
+
+The command writes `dist/toss-inspired-ux-v0.2.0.zip` when run from the v0.2.0 source.
+
+### Claude web and desktop
+
+1. In Claude settings, turn on **Code execution and file creation** or **Create and edit files**. Organization policies apply to Team and Enterprise accounts.
+2. Go to **Plugins → Add → Upload plugin** and select the skill ZIP. If your sidebar shows **Customize**, go to **Customize → Skills → + → Create skill → Upload a skill**.
+3. Enable the skill and start a new chat. For example, ask Claude to review a checkout flow or write a Korean error message.
+
+[Claude Skills guide](https://support.claude.com/en/articles/12512180-use-skills-in-claude)
+
+### ChatGPT
+
+**Upload a personal skill** in an eligible Business, Enterprise, Healthcare, or Edu workspace via **Plugins → Skills → Add → Upload from your computer**. Select the skill ZIP above if your upload dialog accepts ZIP files. Availability and upload permissions depend on workspace settings. [ChatGPT Skills guide](https://help.openai.com/en/articles/20001066-skills-in-chatgpt)
+
+**Import for a workspace** as an admin via **Admin → Plugins → Add → Import marketplace**. Enter this repository's root URL and leave `Path` blank. Workspace members need permission to install the imported plugin. Listing in the public ChatGPT and Codex directory requires a separate submission and review. [Workspace import](https://learn.chatgpt.com/docs/enterprise/plugin-management#configure-a-marketplace-sync) · [Public directory submission](https://developers.openai.com/plugins/deploy/submission)
+
+### Claude Code
+
+```bash
+claude plugin marketplace add JaceProgramming/toss-inspired-ux
 claude plugin install toss-inspired-ux@toss-inspired-ux
 ```
 
-```bash
-codex plugin marketplace add JaceProgramming/toss-inspired-ux
-```
+In a Claude Code session, run `/plugin marketplace add JaceProgramming/toss-inspired-ux` followed by `/plugin install toss-inspired-ux@toss-inspired-ux`.
+
+### Codex
 
 ```bash
+codex plugin marketplace add JaceProgramming/toss-inspired-ux
 codex plugin add toss-inspired-ux@toss-inspired-ux
 ```
 
-Or copy `skills/toss-inspired-ux` into `~/.claude/skills/` (Claude Code) or `~/.agents/skills/` (Codex).
+For the Codex IDE extension, use the manual install below. [Codex plugin availability](https://learn.chatgpt.com/docs/plugins#use-plugins-from-a-supported-surface)
+
+### Manual install and other coding agents
+
+Copy the entire `skills/toss-inspired-ux` folder to one of the locations below. For example, in a Codex project the entry point is `.agents/skills/toss-inspired-ux/SKILL.md`.
+
+| Agent | All projects | One project |
+|---|---|---|
+| Claude Code | `~/.claude/skills/` | `<project>/.claude/skills/` |
+| Codex | `~/.agents/skills/` | `<project>/.agents/skills/` |
+| VS Code GitHub Copilot | `~/.copilot/skills/` | `<project>/.github/skills/` |
+
+The same folder also works with agents that support Agent Skills. Check the app's skill locations. [Agent Skills specification](https://agentskills.io/specification) · [Cursor/Grok Build](https://docs.grok.com/build/agents-window/skills) · [Gemini CLI](https://geminicli.com/docs/cli/skills/#discovery-tiers) · [VS Code](https://code.visualstudio.com/docs/agents/reference/agent-skills-reference#_skill-locations)
+
+If your GitHub CLI supports `gh skill`, run this command in your project directory. Swap `codex` for your agent, such as `claude-code`, `cursor`, or `gemini-cli`. Add `--scope user` to install for all projects. [GitHub CLI manual](https://cli.github.com/manual/gh_skill_install)
+
+```bash
+gh skill install JaceProgramming/toss-inspired-ux toss-inspired-ux --agent codex
+```
+
+Invoke it directly with `/toss-inspired-ux:toss-inspired-ux` for the Claude Code plugin, `/toss-inspired-ux` for a Claude Code folder install, or `$toss-inspired-ux` in Codex.
 
 The skill is written in English. Korean copywriting rules live in a Korean reference file and apply only when the product's interface is in Korean.
+
+For v0.2.0, we installed and enabled the plugin in Claude Code 2.1.345 and verified that two ZIP builds produced the same archive containing all 13 files. All five `flow-shell.html` regression tests passed. Run them from the repository root with `node --test tests/flow-shell.test.cjs`. We also exercised browser Back and Forward, reload, duplicate submission prevention, error recovery, and reduced motion in headless Chrome 158.
+
+The Claude and ChatGPT upload steps follow their official documentation. We have yet to verify the archive in their web upload dialogs. The earlier installation, examples, and quality checks are documented under [v0.1.0](#v010).

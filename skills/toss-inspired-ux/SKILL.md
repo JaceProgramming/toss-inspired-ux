@@ -1,6 +1,6 @@
 ---
 name: toss-inspired-ux
-description: "Product UX guidance inspired by the design principles Toss (Korean fintech) has shared publicly - one thing per screen, value before cost, questions answerable in 3 seconds, one clear action, screens that flow into each other, purposeful motion, plain friendly copy (Korean 해요체 rules included), humane error messages, no dark patterns. Use whenever you design, build, restyle or review user-facing UI - screens, forms, onboarding, sign-up, checkout, payment, settings, bottom sheets, dialogs, toasts, loading/empty/error states, screen transitions, or UX copy - on web or mobile (React, Next.js, React Native, Flutter, SwiftUI, Compose, plain HTML). Use it even if Toss is never mentioned, e.g. 'make this simpler', 'clean up this flow', '토스처럼', '토스 스타일', '화면 만들어줘', '문구 다듬어줘', 'UX 리뷰해줘', '에러 메시지 써줘'. Unofficial, not affiliated with Toss."
+description: "Toss-inspired product UX for onboarding, checkout, settings, desktop workflows, and interface copy. Use to design, build, or review user flows, consent, error recovery, accessibility, screen transitions, or Korean UX writing (해요체). Example requests include '토스처럼', '가입 플로우 만들어줘', 'UX 리뷰해줘', and '에러 문구 고쳐줘'. Apply the project's design system."
 license: MIT
 ---
 
@@ -11,7 +11,7 @@ Guidance distilled from what Toss has published about how it designs products: a
 Two boundaries:
 
 - **Unofficial.** This is not Toss's design system. Don't put Toss's name, logo, fonts, icons or components into the product you build, and don't describe the result as "Toss design". Use the product's own brand. (Building a mini app that runs inside the Toss app? Then Toss's own docs are the rules: https://developers-apps-in-toss.toss.im/)
-- **The project's design system wins on looks.** If the codebase already has components and tokens, keep them. This skill decides structure, flow, words and behaviour. Only when nothing exists, start from `references/visual-defaults.md`. Dense professional tools (admin tables, editors) keep their density; apply this to their flows, words and states.
+- **The project's design system wins on looks.** If the codebase already has components and tokens, keep them. This skill decides structure, flow, words and behaviour. If the project has no design system, start from `references/visual-defaults.md`.
 
 ## The idea underneath everything
 
@@ -22,7 +22,7 @@ Nobody should have to study a product in order to use it. Every rule here remove
 Do these in order. Steps 1 to 3 are thinking, not UI, and they matter most: a "messy screen" is usually a flow problem. Scale the process to the task. A single button label needs only the Words section.
 
 1. **Name the job.** One sentence in the user's words: what did they come to get done? ("Send money to a friend", not "Transfer module".) Anything that doesn't serve that job is a candidate for removal.
-2. **Storyboard the flow before drawing a screen.** List the screens. Each gets one job: one message to take in, one question to answer, or one decision to make. For each, write the title the user reads, the one action, and what they see next:
+2. **Storyboard the flow before drawing a screen.** Give each screen one job. For each, write the title the user reads, the main action if there is one, and what they see next:
 
    ```
    1. "Who are you sending to?"   recent people, or type an account   -> amount
@@ -32,7 +32,7 @@ Do these in order. Steps 1 to 3 are thinking, not UI, and they matter most: a "m
    ```
 
    Open with what the user gets and close with the result. For three or more screens, put this storyboard at the top of your reply so the user can correct the flow and not only the pixels.
-3. **Remove questions.** For every input ask: does the system already know this, can it infer it, default it, or ask later? Only what survives gets a screen.
+3. **Remove questions.** For every input, ask whether the system already knows the answer, can infer or default it, or can ask later. Group the remaining inputs when people need to see them together.
 4. **Build each screen** from the anatomy below.
 5. **Write the words.** Titles, buttons and errors are the design, not decoration added afterwards.
 6. **Design the unhappy states**: loading, empty, error and success, for every screen that talks to a server.
@@ -47,10 +47,10 @@ Toss describes its products with ten principles. In practice they turn into thes
 
 | Principle | Do this |
 |---|---|
-| **One Thing** | One purpose and one primary action per screen, with a title you could read aloud as "this screen is for ___". Split a screen that asks two unrelated things. Don't split things answered in one thought (card number and expiry, street and city). |
+| **One Thing** | Give each screen a clear purpose and make its main action easy to find. Split unrelated decisions. Keep answers that belong together, consequential disclosures, and information needed for comparison in context. |
 | **Value First** | Show what the user gets before asking for effort, data, permission or money. A preview with sample data beats a paragraph of promises. |
 | **Easy to Answer** | Every question answerable in about 3 seconds: concrete wording, few options, a recommended default. Breaking one hard question into a few easy ones is an improvement. Removing the question is better still. |
-| **Clear Action** | The next step is obvious without reading: one full-width primary button, labelled with what happens ("Pay ₩12,000"), in the same place on every step. |
+| **Clear Action** | Make the next step easy to find at a glance. Label the primary button with what happens ("Pay ₩12,000") and place it consistently across comparable steps. |
 | **Explain Why** | Before any ask that feels like a cost (identity check, permission, personal data), one line on why it's needed and what the user gets for it. |
 | **Context Based** | The whole journey reads as one story. Each screen is predicted by the one before, what the user already told you stays in view, and nothing interrupts. |
 | **No More Loading** | Remove waits (preload, reorder, update optimistically) before decorating them. Never a blank screen or a bare spinner. |
@@ -91,7 +91,7 @@ Defaults for a mobile-width flow:
 - **Understandable in three seconds.** If people must scroll to learn what the screen is for, it holds too much.
 - **On wide screens** keep the single column, cap its width (about 360 to 480px for flows) and centre it. Don't spread a flow into a multi-column form.
 
-Lists, dashboards and settings are still "one thing": one purpose per screen, grouped into clear sections, with one primary action if any.
+Lists, dashboards and dense workspaces can show several related areas for one job. In a desktop workspace, keep the current task and the reference information people need to compare within reach. Use a consistent location for the main action across related screens.
 
 Patterns (question step, stacked form, choice list, amount entry, consent, confirm, result, list rows) and how to choose between a new screen, sheet, dialog, menu and toast: `references/screen-patterns.md`.
 
@@ -152,6 +152,8 @@ Trust is the product. Don't build these, even when they would lift a metric this
 
 Friction is fine only when it protects the user's own goal (hold to confirm something irreversible), works the same for everyone, shames no one, and leaves them in control. If you're asked to build something on this list, say what it costs and offer the honest version that serves the same goal. Alternatives for each: `references/dark-patterns.md`.
 
+Keep required agreements distinct from optional permissions and marketing. Optional items start unchecked and can stay unchecked when users continue. For consequential disclosures, keep the complete terms and reading position available and check whether people can explain the important consequences in their own words.
+
 ## Accessibility baseline
 
 - The layout survives the system's largest text size and 200% zoom: text wraps, buttons grow, nothing essential is clipped.
@@ -168,9 +170,9 @@ More, including what older users trip on: `references/accessibility.md`.
 Walk the flow once as a first-time user:
 
 1. Can I state each screen's one job in a sentence, and does its title say it?
-2. Is there exactly one primary action per screen, labelled with its result?
+2. Is the primary action, where needed, easy to find and labelled with its result?
 3. Did I ask for anything the system could have known, inferred or defaulted?
-4. Is every question answerable in three seconds?
+4. Are routine questions quick to answer? Where a decision has serious consequences, can the user find and understand the terms at their own pace?
 5. Before each ask that costs something, did I show the value and the reason?
 6. Does every tap respond within 100ms, with no blank or frozen moment anywhere?
 7. Does each screen follow visibly from the last, with earlier answers still in view?
@@ -192,10 +194,12 @@ Open only what the task needs. Most tasks need one to three of these, and readin
 | Any Korean interface text | `references/ux-writing-ko.md` as well |
 | Build a screen or a component | `references/screen-patterns.md` |
 | Build a flow of several screens | `references/screen-patterns.md` and `references/flow-continuity.md` |
+| Design consent or a long disclosure | The Consent section of `references/screen-patterns.md` and the Consent and permissions section of `references/dark-patterns.md` |
+| Design a dense desktop workspace | The Wide screens section of `references/screen-patterns.md` |
 | Write transitions or animation | `references/motion-recipes.md`, your stack's section only |
 | A plain HTML/JS flow, or unsure how Back, toasts and busy buttons should behave | `assets/flow-shell.html` |
 | The project has no design system or tokens | `references/visual-defaults.md` |
 | Review or audit existing UI | `references/review-checklist.md` |
-| Growth, ads, consent, subscription, cancellation, permissions | `references/dark-patterns.md` |
+| Growth, ads, subscription, cancellation, permissions | `references/dark-patterns.md` |
 | Forms, custom controls, or an accessibility question | `references/accessibility.md` |
 | Deciding what to cut, or needing the reasoning behind a principle | `references/principles.md` |

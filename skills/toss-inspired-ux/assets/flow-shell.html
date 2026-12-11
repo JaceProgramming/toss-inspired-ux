@@ -20,13 +20,13 @@
     --bg: #FFFFFF; --fill: #EEF0F3; --text: #17191C; --text-2: #4B5360; --text-off: #A9B0BA;
     --accent: #2563EB; --on-accent: #FFFFFF; --danger: #CC2431;
     --font: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Segoe UI", Roboto, system-ui, sans-serif;
-    --dur-fast: 150ms; --dur-screen: 350ms; --shift: 24px; --press: 0.97;
+    --dur-fast: 150ms; --dur-screen: 350ms; --shift: 24px; --toast-shift: 8px; --press: 0.97;
     --ease-out: cubic-bezier(0.22, 1, 0.36, 1); --ease-in: cubic-bezier(0.32, 0, 0.67, 0);
   }
   @media (prefers-color-scheme: dark) {
     :root { --bg: #111215; --fill: #25272D; --text: #F3F4F6; --text-2: #B7BDC7; --text-off: #5A616C; --accent: #2F6BEB; --danger: #FF6B76; }
   }
-  @media (prefers-reduced-motion: reduce) { :root { --shift: 0px; --press: 1; --dur-screen: 120ms; } }
+  @media (prefers-reduced-motion: reduce) { :root { --shift: 0px; --toast-shift: 0px; --press: 1; --dur-screen: 120ms; } }
 
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--text); font: 400 1.0625rem/1.5 var(--font); word-break: keep-all; overflow-wrap: anywhere; -webkit-font-smoothing: antialiased; }
@@ -44,7 +44,7 @@
   .cta:disabled { background: var(--fill); color: var(--text-off); }
   .pressable { transition: transform var(--dur-fast) var(--ease-out); touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
   .pressable:active:not(:disabled) { transform: scale(var(--press)); transition-duration: 100ms; }
-  .toast { position: fixed; left: 50%; bottom: calc(96px + env(safe-area-inset-bottom)); translate: -50% 8px; max-width: calc(100% - 40px); padding: 14px 18px; border-radius: 14px; background: var(--text); color: var(--bg); font-size: 0.9375rem; opacity: 0; pointer-events: none; transition: opacity var(--dur-fast) linear, translate var(--dur-fast) var(--ease-out); }
+  .toast { position: fixed; left: 50%; bottom: calc(96px + env(safe-area-inset-bottom)); translate: -50% var(--toast-shift); max-width: calc(100% - 40px); padding: 14px 18px; border-radius: 14px; background: var(--text); color: var(--bg); font-size: 0.9375rem; opacity: 0; pointer-events: none; transition: opacity var(--dur-fast) linear, translate var(--dur-fast) var(--ease-out); }
   .toast.show { opacity: 1; translate: -50% 0; }
 
   /* forward: new content arrives from the trailing edge. back: the exact reverse. */
@@ -75,86 +75,140 @@ const steps = [
   { id: 'name', title: "What's your name?", help: 'We use it to greet you.', cta: 'Next',
     field: { key: 'name', type: 'text', autocomplete: 'name', label: 'Name' },
     check: (a) => (a.name || '').length >= 2 || 'Enter at least 2 characters.' },
-  { id: 'email', title: (a) => `Where should we reach you, ${a.name}?`, help: 'Your receipt and sign-in link go here.', cta: 'Create my account',
+  { id: 'email', title: (a) => a.name ? `Where should we reach you, ${a.name}?` : "What's your email address?", help: 'Your receipt and sign-in link go here.', cta: 'Create my account',
     field: { key: 'email', type: 'email', autocomplete: 'email', inputmode: 'email', label: 'Email' },
     check: (a) => /^\S+@\S+\.\S+$/.test(a.email || '') || 'Enter an email like name@example.com.',
     submit: (a) => api.createAccount(a) },                      // async: the button shows progress while it runs
-  { id: 'done', final: true, title: (a) => `You're in, ${a.name}`, help: 'Your free week starts today. We sent the details to your email.', cta: 'Done' },
+  { id: 'done', final: true, title: (a) => a.name ? `You're in, ${a.name}` : "You're in", help: 'Your free week starts today. We sent the details to your email.', cta: 'Done' },
 ];
 const api = {
-  // Replace with real requests. Reject with an Error whose message is written for the user.
+  // Replace with a real request. The server must make it safe to retry after a reload or lost response.
+  // Reject with a message written for the user.
   createAccount: (answers) => new Promise((resolve) => setTimeout(resolve, 900)),
   // Where "Done" goes: back to wherever the user started this flow.
   finish: () => toast('Replace api.finish with a return to where the flow started.'),
 };
 
-// ---------- 2. State: answers survive Back, reload and leaving the tab ----------
+// ---------- 2. State: drafts and the result survive Back and reload ----------
+// Keep only non-sensitive fields from this demo. Never store passwords, codes or payment details here.
 const STORE = 'flow-shell-answers';
-const answers = JSON.parse(sessionStorage.getItem(STORE) || '{}');
-const remember = () => sessionStorage.setItem(STORE, JSON.stringify(answers));
+const resultStep = steps.length - 1;
+let drafts = {};
+let completed = false;
+try {
+  const saved = JSON.parse(sessionStorage.getItem(STORE) || '{}');
+  drafts = saved.answers ?? saved;
+  completed = saved.completed === true;
+} catch {
+  // Storage may be unavailable, for example when a preview runs in a sandbox.
+}
+function remember() {
+  try { sessionStorage.setItem(STORE, JSON.stringify({ answers: drafts, completed })); }
+  catch { /* The current page still keeps its state in memory. */ }
+}
+const readAnswers = () => Object.fromEntries(Object.entries(drafts).map(([key, value]) => [key, value.trim()]));
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const say = (v) => esc(typeof v === 'function' ? v(answers) : v);
+const resolveCopy = (value) => typeof value === 'function' ? value(readAnswers()) : value;
 let current = 0;
+let pendingStep = null;
+let navigation = 0;
 
 // ---------- 3. Rendering: the frame stays, only #screen changes ----------
 function render(i) {
   current = i;
   const step = steps[i], f = step.field;
   $('screen').innerHTML =
-    `<h1 tabindex="-1">${say(step.title)}</h1>` + (step.help ? `<p class="help">${say(step.help)}</p>` : '') +
+    `<h1 tabindex="-1">${esc(resolveCopy(step.title))}</h1>` + (step.help ? `<p class="help">${esc(resolveCopy(step.help))}</p>` : '') +
     (f ? `<input class="field" id="field" type="${f.type}" aria-label="${esc(f.label)}" aria-describedby="error"
             ${f.autocomplete ? `autocomplete="${f.autocomplete}"` : ''} ${f.inputmode ? `inputmode="${f.inputmode}"` : ''}
-            value="${esc(answers[f.key] || '')}"><p class="field-error" id="error" role="alert"></p>` : '');
-  $('cta').textContent = typeof step.cta === 'function' ? step.cta(answers) : step.cta;
-  $('back').hidden = i === 0 || !!step.final;                   // nothing to go back to after the result
+            value="${esc(drafts[f.key] || '')}"><p class="field-error" id="error" role="alert"></p>` : '');
+  updateControls();
+  $('back').hidden = i === 0 || !!step.final;
   document.title = $('screen').querySelector('h1').textContent;
   // Focus follows the task: the input if there is one, otherwise the title so screen readers announce the new screen.
   ($('field') || $('screen').querySelector('h1')).focus({ preventScroll: true });
 }
+function updateControls() {
+  const step = steps[current], cta = $('cta'), field = $('field');
+  const busy = pendingStep === current;
+  cta.textContent = busy ? 'One moment…' : completed && !step.final ? 'View result' : resolveCopy(step.cta);
+  if (busy) cta.setAttribute('aria-busy', 'true');
+  else cta.removeAttribute('aria-busy');
+  if (field) field.readOnly = completed || pendingStep !== null;
+}
 
 // ---------- 4. Navigation: one history entry per step, so browser Back moves one step ----------
 function show(i, direction) {
+  const request = ++navigation;
+  const root = document.documentElement;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!document.startViewTransition || reduce) { render(i); return; }
-  document.documentElement.dataset.nav = direction;
-  const t = document.startViewTransition(() => render(i));
-  t.ready.catch(() => {});                                       // a skipped animation still renders the step
-  t.finished.finally(() => { delete document.documentElement.dataset.nav; });
+  if (!document.startViewTransition || reduce) { delete root.dataset.nav; render(i); return; }
+  root.dataset.nav = direction;
+  const t = document.startViewTransition(() => { if (request === navigation) render(i); });
+  t.ready.catch(() => {});
+  t.finished.finally(() => { if (request === navigation) delete root.dataset.nav; });
 }
-function advance() {
-  const next = current + 1;
-  history.pushState({ step: next }, '', `#${steps[next].id}`);
+const stepUrl = (i) => i === 0 ? location.pathname + location.search : `#${steps[i].id}`;
+function advance(next, replace = false) {
+  if (replace) history.replaceState({ step: next }, '', stepUrl(next));
+  else history.pushState({ step: next }, '', stepUrl(next));
   show(next, 'forward');
 }
+function restore(state) {
+  const asked = Number.isInteger(state?.step) && steps[state.step] ? state.step : 0;
+  const answers = readAnswers();
+  const unanswered = steps.findIndex((s) => s.check && s.check(answers) !== true);
+  // A valid draft is still a draft. Only a successful submit can open the result.
+  const to = completed ? (steps[asked].submit ? resultStep : asked)
+    : Math.min(asked, unanswered === -1 ? resultStep - 1 : unanswered);
+  if (to !== state?.step) history.replaceState({ step: to }, '', stepUrl(to));
+  return to;
+}
 addEventListener('popstate', (e) => {
-  const asked = e.state?.step ?? 0;
-  const to = Math.min(asked, firstUnanswered());                 // never land past an unanswered question
-  if (to !== asked) history.replaceState({ step: to }, '', `#${steps[to].id}`);
+  const to = restore(e.state);
   show(to, to < current ? 'back' : 'forward');
 });
-const firstUnanswered = () => { const i = steps.findIndex((s) => s.check && s.check(answers) !== true); return i === -1 ? steps.length - 1 : i; };
 $('back').addEventListener('click', () => history.back());
 
 // ---------- 5. The one primary action ----------
 $('flow').addEventListener('submit', async (e) => {
   e.preventDefault();
-  const step = steps[current], cta = $('cta');
-  if (cta.getAttribute('aria-busy') === 'true') return;         // a second tap does nothing
-  if (step.final) { sessionStorage.removeItem(STORE); api.finish(); return; }
-  if (step.field) { answers[step.field.key] = $('field').value.trim(); remember(); }
+  const from = current, step = steps[from];
+  if (from !== history.state?.step || pendingStep === from) return;
+  if (step.final) { drafts = {}; remember(); api.finish(); return; }
+  if (completed) { advance(resultStep); return; }
+  if (step.field && pendingStep === null) {
+    drafts[step.field.key] = $('field').value.trim();
+    remember();
+  }
+  const answers = readAnswers();
   const problem = step.check ? step.check(answers) : true;
   if (problem !== true) { $('error').textContent = problem; $('field').focus(); return; }
-  if (step.submit) {
-    const label = cta.textContent;
-    cta.setAttribute('aria-busy', 'true'); cta.textContent = 'One moment…';   // progress in place, the screen stays
-    try { await step.submit(answers); }
-    catch (err) { toast(err.message || 'Something went wrong on our side. Try again in a moment.'); return; }   // what was typed is still there
-    finally { cta.removeAttribute('aria-busy'); cta.textContent = label; }
+  if (!step.submit) { advance(from + 1); return; }
+
+  pendingStep = from;
+  updateControls();
+  try {
+    await step.submit(answers);
+    completed = true;
+    remember();
+    // Replace the submitted entry, but leave the user where they went if they used Back.
+    if (history.state?.step === from) advance(resultStep, true);
+  } catch (err) {
+    if (history.state?.step === from) toast(err?.message || 'Something went wrong on our side. Try again in a moment.');
+  } finally {
+    pendingStep = null;
+    updateControls();
   }
-  advance();
 });
-$('screen').addEventListener('input', () => { const err = $('error'); if (err) err.textContent = ''; });
+$('screen').addEventListener('input', (e) => {
+  const field = $('field');
+  if (!field || e.target !== field || field.readOnly) return;
+  drafts[steps[current].field.key] = field.value;
+  remember();
+  $('error').textContent = '';
+});
 
 // ---------- 6. Toast: one at a time, and it always goes away ----------
 let toastTimer;
@@ -168,9 +222,7 @@ function toast(message, ms = 3000) {
 
 // ---------- 7. Start: restore the step this history entry belongs to ----------
 document.addEventListener('touchstart', () => {}, { passive: true });   // lets :active apply on iOS Safari
-const start = Math.min(history.state?.step ?? 0, firstUnanswered());
-history.replaceState({ step: start }, '', start ? `#${steps[start].id}` : location.pathname + location.search);
-render(start);
+render(restore(history.state));
 
 // iOS Safari keeps the layout size when the keyboard opens, so a sticky bar can end up under it.
 // Lift the bar by the covered height. Check this on a real device before relying on it.

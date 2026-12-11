@@ -12,7 +12,7 @@ Use this when asked to review, audit, critique or "clean up" a screen or flow th
 4. **Fix, don't just flag.** Every finding comes with the specific change, including rewritten text.
 5. **Keep it short.** Report the findings that change the user's experience. Ten real findings beat forty nitpicks. Don't pad with praise.
 
-If you only have code, read the rendered strings, the order of elements, the handlers for back and close, and what happens while requests are pending and when they fail. If you can run it, run it.
+If you only have code, read the rendered strings, the order of elements, the handlers for back and close, and what happens while requests are pending and when they fail. When a runnable version is available, use it to check whether the intended user can follow the planned path and recover from mistakes.
 
 ## Quick tests
 
@@ -28,6 +28,9 @@ Each takes seconds and catches a whole class of problem.
 | **Read aloud** | Say every string out loud | Jargon, stiffness, filler |
 | **Why?** | For each input: why is this asked, and could the system know it? | Unnecessary and unexplained asks |
 | **Back** | Press back at every step | Lost input, traps, wrong destination |
+| **Required only** | Leave every optional checkbox unchecked and complete the consent flow | Bundled or pre-checked consent |
+| **Find the clause** | Find an important cost or obligation in the full terms, leave the document, and return to the same spot | Hidden terms, lost reading position |
+| **Cross-check** | Open reference information from a different stage of the same desktop task and return to your in-progress edits | Forced sequence, lost workspace context |
 | **Cold start** | Arrive from a notification or link | Entry that doesn't match the promise |
 | **Slow network** | Throttle, and tap things twice | Blank screens, double submits, layout jumps |
 | **Break it** | Wrong input, no connection, empty account | Missing error and empty states |
@@ -44,7 +47,7 @@ Each takes seconds and catches a whole class of problem.
 - Is the same thing called by the same name throughout?
 
 **Action**
-- Exactly one primary action per screen, in a consistent place?
+- Is the primary action, where needed, easy to find and in a consistent place across comparable screens?
 - Do labels name the result?
 - Do tappable things look tappable, with targets of at least 44pt / 48dp?
 - Are destructive actions distinct and never the default?
@@ -73,6 +76,7 @@ Each takes seconds and catches a whole class of problem.
 **Respect**
 - Anything from `dark-patterns.md`?
 - Is declining as easy as accepting?
+- Can users open the complete terms and find the important consequences? If people tested it, what could they explain in their own words?
 - Are ads labelled and outside the user's own data?
 
 **Accessibility**

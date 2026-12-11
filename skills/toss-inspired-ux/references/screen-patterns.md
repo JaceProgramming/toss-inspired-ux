@@ -158,23 +158,30 @@ Use before asking for effort, data or permission.
 ## Consent
 
 ```
-┌──────────────────────────────┐
-│ Agree to get started         │
-│                              │
-│ ☑  Agree to all              │  one tap for people who trust you
-│ ─────────────────────────    │
-│ ☑  Terms of service (required)        ›
-│ ☑  Privacy policy (required)          ›
-│ ☐  Marketing messages (optional)      ›
-│                              │
-│ [    Agree and continue    ] │
-└──────────────────────────────┘
+┌──────────────────────────────────────┐
+│ Review your agreements               │
+│                                      │
+│ ☐ Agree to required items            │
+│ ☐ Terms of service (required)      › │
+│ ☐ Program rules (required)         › │
+│                                      │
+│ ☐ Marketing emails (optional)      › │
+│                                      │
+│ [     Agree and create account     ] │
+└──────────────────────────────────────┘
 ```
 
-- Mark every item required or optional in words, not with an asterisk. Each one opens to its full text.
-- Nothing is pre-checked. "Agree to all" visibly includes the optional items, and unticking any optional item afterwards is one tap.
-- The button label says what agreeing leads to.
-- Only ask for consent that this step needs. Ask for the rest when the feature that needs it is first used.
+- Label each item as required or optional in words. Use a distinct control to open the complete text beside each checkbox. Opening or closing the text preserves the checkbox state.
+- Start with every checkbox unchecked. If a bulk control is useful, label it "Agree to required items" and have it affect only those items. Each optional choice is an independent opt-in. The primary action works with the required items alone.
+- Label the primary action with what agreeing lets the user do. Ask for each permission at the point the feature needs it.
+
+### Long or consequential disclosures
+
+- Keep the complete original text accessible throughout the review. Make the important costs, obligations and consequences easy to find within that context. Headings, an outline or inline summaries can help people navigate and compare related clauses.
+- Preserve reading position when the user opens another section or returns to the review. Provide meaningful headings and visible cues beyond colour or motion, and keep key clauses reachable by keyboard and screen reader.
+- Check comprehension directly. Ask a participant to explain a key cost or obligation in their own words and find the relevant clause again. Record completion alongside what people understood.
+
+In one loan disclosure redesign, Toss Bank retained the full document and guided readers through its key clauses. Toss reported that completion rose by 4.6 percentage points after the redesign, with eight taps instead of four. [Toss Tech case study](https://toss.tech/article/terms).
 
 ## Review and confirm
 
@@ -295,8 +302,10 @@ Home, lists and settings hold many things but one purpose each.
 
 ## Wide screens
 
-- Keep flows as one column, 360 to 480px wide, centred, with the button at the end of the column or in a sticky footer of the same width.
+- Keep focused forms and onboarding flows in one column, 360 to 480px wide, centred, with the button at the end of the column or in a sticky footer of the same width.
 - Hub screens can use two columns: a list on the left and the selected item's detail on the right. This replaces the push transition with an in-place update.
+- For dense desktop tasks, start from the operator's actual work. Use a list to find the record, a workspace for the current task, and a reference pane or side panel for cross-checks. Keep reference information reachable from any relevant step while preserving the selected record, unsaved edits and focus.
+- Reuse the same page-level pattern and place comparable primary actions consistently across task variants. Keep the information density a practiced user needs to scan and compare.
 - Sheets become centred dialogs or side panels. Toasts move to a bottom corner.
 - Hover and keyboard focus states are required. Enter submits the step, and Escape closes the topmost layer.
 
@@ -306,5 +315,6 @@ Home, lists and settings hold many things but one purpose each.
 - Toss Tech, "이런 것도 컴포넌트로 만들어도 될까?" (menu at the point of interaction): https://toss.tech/article/tds-component-making
 - Toss Tech, "토스 디자이너가 제품에만 집중할 수 있는 방법": https://toss.tech/article/toss-design-system
 - Toss Tech, "토스에서 가장 안 좋은 경험 만들기" (ads inside the user's own data): https://toss.tech/article/42221
+- [Toss Tech case study on shared screen patterns in a loan review workspace](https://toss.tech/article/loan_review)
 - Apps in Toss, "UI/UX 가이드": https://developers-apps-in-toss.toss.im/design/consumer-ux-guide
 - General structure of toast, dialog, sheet and result components follows conventions documented publicly for TDS Mobile: https://tossmini-docs.toss.im/tds-mobile/
